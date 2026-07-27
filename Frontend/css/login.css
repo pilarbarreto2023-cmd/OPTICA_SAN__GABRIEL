@@ -1,0 +1,323 @@
+/* ============================================================
+   ÓPTICA SAN GABRIEL — login.css
+   ============================================================ */
+
+/* ── PÁGINA ── */
+.login-page {
+  background: var(--off-white);
+}
+
+/* ── FONDO CON IMAGEN ── */
+.login-bg {
+  position: relative;
+  flex: 1;
+  min-height: calc(100vh - 72px - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  padding: 2rem;
+}
+
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(44, 51, 64, 0.88) 0%,
+    rgba(44, 51, 64, 0.60) 100%
+  );
+}
+
+/* ── CARD ── */
+.login-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 20px;
+  padding: 2.5rem 2.25rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── CABECERA DEL CARD ── */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.login-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--gray-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.login-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: white;
+}
+
+.login-role {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4db8a0;
+  margin-bottom: 0.25rem;
+}
+
+.login-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--gray-dark);
+  text-align: center;
+}
+
+/* ── FORMULARIO ── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Grupo de campo */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-mid);
+}
+
+.required {
+  color: #e24b4a;
+  margin-left: 2px;
+}
+
+/* Input base */
+.field-group input,
+.field-group select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: #4db8a0;
+  box-shadow: 0 0 0 3px rgba(77, 184, 160, 0.15);
+}
+
+.field-group input::placeholder {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* Select con flecha personalizada */
+.select-wrap {
+  position: relative;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  fill: var(--gray-light);
+  pointer-events: none;
+}
+
+/* Input con botón de ojo */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  padding-right: 44px;
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-pass svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--gray-light);
+  transition: fill 0.2s;
+}
+
+.toggle-pass:hover svg {
+  fill: #4db8a0;
+}
+
+/* ── CHECKBOX ── */
+.field-check {
+  margin-top: -0.25rem;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--gray-mid);
+  user-select: none;
+}
+
+.check-label input[type="checkbox"] {
+  display: none;
+}
+
+.check-box {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 5px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.check-label input[type="checkbox"]:checked + .check-box {
+  background: #4db8a0;
+  border-color: #4db8a0;
+}
+
+.check-label input[type="checkbox"]:checked + .check-box::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+/* ── BOTÓN CONTINUAR ── */
+.btn-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  background: var(--gray-dark);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 0.25rem;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-login svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+}
+
+.btn-login:hover {
+  background: #4db8a0;
+  transform: translateY(-1px);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+/* ── LINKS ── */
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+}
+
+.login-links a {
+  font-size: 12px;
+  color: var(--gray-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.login-links a:hover {
+  color: #4db8a0;
+}
+
+/* ── BOTÓN VOLVER ── */
+.btn-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 1.5rem;
+  font-size: 13px;
+  color: var(--gray-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.btn-back svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.btn-back:hover {
+  color: var(--gray-dark);
+}

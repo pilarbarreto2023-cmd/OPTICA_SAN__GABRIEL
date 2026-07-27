@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrador — Óptica San Gabriel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/administrador.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="img/logo.png" alt="Óptica San Gabriel">
+    </div>
+
+    <div class="sidebar-profile">
+      <div class="profile-avatar">AG</div>
+      <div class="profile-info">
+        <div class="profile-name">Andrés Gómez</div>
+        <div class="profile-role">Administrador</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+
+      <a href="#" class="nav-item active">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </div>
+        Dashboard
+      </a>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        Usuarios
+        <span class="nav-badge">24</span>
+      </a>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        Citas
+        <span class="nav-badge">18</span>
+      </a>
+
+      <div class="nav-section-label">Gestión</div>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        Reportes
+      </a>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4.9c1.71 0 3.1 1.39 3.1 3.1S13.71 12.1 12 12.1 8.9 10.71 8.9 9 10.29 5.9 12 5.9zm0 11.2c-2.6 0-4.9-1.31-6.28-3.3C7.12 12.1 10.08 11.4 12 11.4c1.92 0 4.88.7 6.28 1.4C16.9 14.79 14.6 17.1 12 17.1z"/></svg>
+        </div>
+        Permisos
+      </a>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </div>
+        Configuración
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="btn-logout">
+        <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        Cerrar sesión
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="topbar">
+      <div class="topbar-greeting" id="greeting">Buen día, <span>Andrés</span> 🛡️</div>
+      <div class="topbar-right">
+        <div class="topbar-badge">Admin</div>
+        <div class="topbar-date" id="currentDate"></div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- FILA 1: KPIs -->
+      <div class="kpi-row">
+
+        <div class="kpi-card">
+          <div class="kpi-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div class="kpi-info">
+            <div class="kpi-val" id="kpiPacientes">1.248</div>
+            <div class="kpi-lbl">Pacientes registrados</div>
+          </div>
+          <div class="kpi-trend up">↑ 8%</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon green">
+            <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          </div>
+          <div class="kpi-info">
+            <div class="kpi-val" id="kpiCitas">18</div>
+            <div class="kpi-lbl">Citas hoy</div>
+          </div>
+          <div class="kpi-trend up">↑ 3</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon gold">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div class="kpi-info">
+            <div class="kpi-val">98%</div>
+            <div class="kpi-lbl">Satisfacción</div>
+          </div>
+          <div class="kpi-trend up">↑ 2%</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon red">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          </div>
+          <div class="kpi-info">
+            <div class="kpi-val">4</div>
+            <div class="kpi-lbl">Médicos activos</div>
+          </div>
+          <div class="kpi-trend neutral">= estable</div>
+        </div>
+
+      </div>
+
+      <!-- FILA 2: Usuarios + Citas recientes -->
+      <div class="mid-row">
+
+        <!-- Gestión de usuarios -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-title">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              Gestión de usuarios
+            </div>
+            <button class="btn-add" onclick="mostrarFormUsuario()">+ Nuevo</button>
+          </div>
+
+          <div class="user-list" id="userList">
+
+            <div class="user-row">
+              <div class="user-avatar blue">CR</div>
+              <div class="user-info">
+                <div class="user-name">Dr. Carlos Ruiz</div>
+                <div class="user-detail">Médico Oftalmólogo</div>
+              </div>
+              <div class="user-status active">Activo</div>
+              <button class="btn-icon" title="Editar">
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              </button>
+            </div>
+
+            <div class="user-row">
+              <div class="user-avatar green">AT</div>
+              <div class="user-info">
+                <div class="user-name">Dra. Ana Torres</div>
+                <div class="user-detail">Médico Oculoplastia</div>
+              </div>
+              <div class="user-status active">Activo</div>
+              <button class="btn-icon" title="Editar">
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              </button>
+            </div>
+
+            <div class="user-row">
+              <div class="user-avatar gold">LM</div>
+              <div class="user-info">
+                <div class="user-name">Laura Martínez</div>
+                <div class="user-detail">Paciente</div>
+              </div>
+              <div class="user-status active">Activo</div>
+              <button class="btn-icon" title="Editar">
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              </button>
+            </div>
+
+            <div class="user-row">
+              <div class="user-avatar red">JP</div>
+              <div class="user-info">
+                <div class="user-name">Juan Pérez</div>
+                <div class="user-detail">Paciente</div>
+              </div>
+              <div class="user-status inactive">Inactivo</div>
+              <button class="btn-icon" title="Editar">
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Formulario nuevo usuario (oculto) -->
+          <div class="form-usuario" id="formUsuario">
+            <input class="form-input" type="text" id="nuevoNombre" placeholder="Nombre completo">
+            <select class="form-input" id="nuevoRol">
+              <option value="">Seleccionar rol...</option>
+              <option>Médico</option>
+              <option>Paciente</option>
+              <option>Administrador</option>
+            </select>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-guardar" onclick="agregarUsuario()">Guardar</button>
+              <button class="btn-cancelar" onclick="ocultarFormUsuario()">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Citas recientes -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-title">
+              <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+              Citas de hoy
+            </div>
+          </div>
+
+          <div class="cita-list">
+
+            <div class="cita-row">
+              <div class="cita-time">08:00</div>
+              <div class="cita-info">
+                <div class="cita-paciente">Laura Martínez</div>
+                <div class="cita-medico">Dr. Carlos Ruiz</div>
+              </div>
+              <div class="cita-status completada">Completada</div>
+            </div>
+
+            <div class="cita-row">
+              <div class="cita-time">09:00</div>
+              <div class="cita-info">
+                <div class="cita-paciente">Juan Pérez</div>
+                <div class="cita-medico">Dra. Ana Torres</div>
+              </div>
+              <div class="cita-status completada">Completada</div>
+            </div>
+
+            <div class="cita-row">
+              <div class="cita-time">10:00</div>
+              <div class="cita-info">
+                <div class="cita-paciente">Sofía Castro</div>
+                <div class="cita-medico">Dr. Carlos Ruiz</div>
+              </div>
+              <div class="cita-status pendiente">En curso</div>
+            </div>
+
+            <div class="cita-row">
+              <div class="cita-time">11:00</div>
+              <div class="cita-info">
+                <div class="cita-paciente">Miguel Rodríguez</div>
+                <div class="cita-medico">Dra. Ana Torres</div>
+              </div>
+              <div class="cita-status espera">Pendiente</div>
+            </div>
+
+            <div class="cita-row">
+              <div class="cita-time">12:00</div>
+              <div class="cita-info">
+                <div class="cita-paciente">Andrea López</div>
+                <div class="cita-medico">Dr. Carlos Ruiz</div>
+              </div>
+              <div class="cita-status espera">Pendiente</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FILA 3: Reporte + API -->
+      <div class="bottom-row">
+
+        <div class="info-card">
+          <div class="info-card-title">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            Generar reporte del sistema
+          </div>
+          <div class="reporte-form">
+            <select class="form-input" id="tipoReporte">
+              <option value="">Tipo de reporte...</option>
+              <option>Citas del mes</option>
+              <option>Pacientes nuevos</option>
+              <option>Médicos activos</option>
+              <option>Satisfacción general</option>
+            </select>
+            <select class="form-input" id="periodoReporte">
+              <option value="">Período...</option>
+              <option>Hoy</option>
+              <option>Esta semana</option>
+              <option>Este mes</option>
+              <option>Este año</option>
+            </select>
+            <button class="btn-reporte" onclick="generarReporte()">
+              <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              Generar reporte
+            </button>
+          </div>
+          <div class="reporte-result" id="reporteResult"></div>
+        </div>
+
+        <!-- API: Feriados de Colombia -->
+        <div class="info-card">
+          <div class="info-card-title">
+            <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            Próximos feriados — Colombia
+          </div>
+          <div id="feriadosList" class="feriados-list">
+            <div class="feriado-loading">Cargando feriados...</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <footer>
+      © 2026 Clínica San Gabriel · <span>Todos los derechos reservados</span> · Bogotá, Colombia
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="toast-dot"></div>
+    <span id="toastMsg">Acción completada</span>
+  </div>
+
+  <script>
+    // Saludo según hora
+    const hora = new Date().getHours();
+    const saludo = hora < 12 ? 'Buenos días' : hora < 18 ? 'Buenas tardes' : 'Buenas noches';
+    document.getElementById('greeting').innerHTML = `${saludo}, <span>Andrés</span> 🛡️`;
+
+    // Fecha actual
+    const fecha = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('currentDate').textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+
+    // Nav activo
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // ── API EXTERNA: Feriados de Colombia ──
+    async function obtenerFeriados() {
+      try {
+        const anio = new Date().getFullYear();
+        const respuesta = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${anio}/CO`);
+        const feriados = await respuesta.json();
+
+        const hoy = new Date();
+        const proximos = feriados
+          .filter(f => new Date(f.date) >= hoy)
+          .slice(0, 5);
+
+        const lista = document.getElementById('feriadosList');
+        lista.innerHTML = '';
+
+        proximos.forEach(f => {
+          const fecha = new Date(f.date + 'T00:00:00');
+          const opciones = { day: 'numeric', month: 'long' };
+          const fechaStr = fecha.toLocaleDateString('es-CO', opciones);
+          const dias = Math.ceil((fecha - hoy) / (1000 * 60 * 60 * 24));
+
+          lista.innerHTML += `
+            <div class="feriado-row">
+              <div class="feriado-fecha">${fechaStr}</div>
+              <div class="feriado-nombre">${f.localName}</div>
+              <div class="feriado-dias">${dias === 0 ? '¡Hoy!' : `en ${dias} días`}</div>
+            </div>`;
+        });
+
+      } catch (error) {
+        document.getElementById('feriadosList').innerHTML =
+          '<div class="feriado-loading">No se pudo cargar la API</div>';
+      }
+    }
+
+    obtenerFeriados();
+
+    // ── BOTÓN: Formulario nuevo usuario ──
+    function mostrarFormUsuario() {
+      document.getElementById('formUsuario').style.display = 'flex';
+    }
+
+    function ocultarFormUsuario() {
+      document.getElementById('formUsuario').style.display = 'none';
+      document.getElementById('nuevoNombre').value = '';
+      document.getElementById('nuevoRol').value = '';
+    }
+
+    function agregarUsuario() {
+      const nombre = document.getElementById('nuevoNombre').value.trim();
+      const rol    = document.getElementById('nuevoRol').value;
+
+      if (!nombre || !rol) {
+        mostrarToast('⚠️ Completa nombre y rol', true);
+        return;
+      }
+
+      const iniciales = nombre.split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase();
+      const colores = ['blue', 'green', 'gold', 'red'];
+      const color = colores[Math.floor(Math.random() * colores.length)];
+
+      const lista = document.getElementById('userList');
+      const fila = document.createElement('div');
+      fila.className = 'user-row';
+      fila.innerHTML = `
+        <div class="user-avatar ${color}">${iniciales}</div>
+        <div class="user-info">
+          <div class="user-name">${nombre}</div>
+          <div class="user-detail">${rol}</div>
+        </div>
+        <div class="user-status active">Activo</div>
+        <button class="btn-icon" title="Editar">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        </button>`;
+      lista.appendChild(fila);
+
+      ocultarFormUsuario();
+      mostrarToast(`✅ Usuario ${nombre} agregado`);
+    }
+
+    // ── BOTÓN: Generar reporte ──
+    function generarReporte() {
+      const tipo    = document.getElementById('tipoReporte').value;
+      const periodo = document.getElementById('periodoReporte').value;
+
+      if (!tipo || !periodo) {
+        mostrarToast('⚠️ Selecciona tipo y período', true);
+        return;
+      }
+
+      const datos = {
+        'Citas del mes':      { valor: 142, unidad: 'citas registradas' },
+        'Pacientes nuevos':   { valor: 38,  unidad: 'pacientes nuevos' },
+        'Médicos activos':    { valor: 4,   unidad: 'médicos en servicio' },
+        'Satisfacción general':{ valor: '98%', unidad: 'de satisfacción' }
+      };
+
+      const d = datos[tipo];
+      document.getElementById('reporteResult').innerHTML = `
+        <div class="reporte-box">
+          <div class="reporte-tipo">${tipo} · ${periodo}</div>
+          <div class="reporte-valor">${d.valor}</div>
+          <div class="reporte-unidad">${d.unidad}</div>
+        </div>`;
+
+      mostrarToast(`📊 Reporte generado: ${tipo}`);
+    }
+
+    function mostrarToast(msg, error = false) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.querySelector('.toast-dot').style.background = error ? '#e24b4a' : '#2ecc9a';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+/* ============================================================
+   ÓPTICA SAN GABRIEL — styles.css
+   ============================================================ */
+
+/* ── VARIABLES GLOBALES ── */
+:root {
+  --gray-dark:  #2c3340;
+  --gray-mid:   #4a5568;
+  --gray-light: #718096;
+  --gray-pale:  #edf2f7;
+  --gold:       #2ecc9a;
+  --white:      #ffffff;
+  --off-white:  #f7f8fa;
+  --text-dark:  #1a202c;
+  --text-muted: #a0aec0;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius-sm: 7px;
+  --radius-md: 11px;
+  --radius-lg: 8px;
+}
+
+/* ── RESET BÁSICO ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── BASE ── */
+body {
+  font-family: var(--font-body);
+  background: var(--off-white);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  background: var(--white);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 2.5rem;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Logo */
+.logo-box {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+}
+
+/* Badge */
+.header-badge {
+  font-size: 11px;
+  color: var(--gray-mid);
+  background: var(--gray-pale);
+  border: 1px solid #cbd5e0;
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 72px - 56px);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* Fondo con la imagen */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* Degradado oscuro lateral (para legibilidad del nav) */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(44, 51, 64, 0.82) 28%,
+    rgba(44, 51, 64, 0.25) 52%,
+    transparent 68%
+  );
+}
+
+/* Degradado oscuro inferior (para legibilidad del texto) */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    rgba(10, 14, 20, 0.45) 100%
+  );
+}
+
+/* ============================================================
+   NAVEGACIÓN LATERAL
+   ============================================================ */
+.hero-nav {
+  position: relative;
+  z-index: 10;
+  width: 270px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 3rem 1.75rem;
+  animation: slideLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  margin-bottom: 4px;
+}
+
+/* Botones de navegación */
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-md);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(46, 204, 154, 0.5);
+  transform: translateX(4px);
+}
+
+.nav-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+/* Ícono dentro del botón */
+.nav-btn .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-btn.active .icon {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================================
+   CONTENIDO HERO (derecha)
+   ============================================================ */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 4rem 3.5rem;
+  animation: fadeUp 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Etiqueta pequeña */
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(46, 204, 154, 0.18);
+  border: 1px solid rgba(46, 204, 154, 0.38);
+  color: #2ecc9a;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 99px;
+  padding: 5px 14px;
+  margin-bottom: 1.25rem;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* Título principal */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  max-width: 560px;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+/* Subtítulo */
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 440px;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+/* Estadísticas */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.stat-lbl {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.42);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.stat-sep {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  align-self: stretch;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--gray-dark);
+  color: rgba(255, 255, 255, 0.48);
+  text-align: center;
+  font-size: 12px;
+  padding: 0 1rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.04em;
+}
+
+footer span {
+  color: var(--gold);
+  margin: 0 4px;
+}

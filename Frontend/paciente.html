@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Paciente — Óptica San Gabriel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/paciente.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="img/logo.png" alt="Óptica San Gabriel">
+    </div>
+
+    <div class="sidebar-profile">
+      <div class="profile-avatar">LM</div>
+      <div class="profile-info">
+        <div class="profile-name">Laura Martínez</div>
+        <div class="profile-role">Paciente</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+
+      <a href="#" class="nav-item active">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </div>
+        Inicio
+      </a>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        Mis citas
+        <span class="nav-badge">2</span>
+      </a>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 13H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z"/></svg>
+        </div>
+        Agendar cita
+      </a>
+
+      <div class="nav-section-label">Mi historial</div>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+        </div>
+        Exámenes
+        <span class="nav-badge gold">1</span>
+      </a>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        Historial médico
+      </a>
+
+      <a href="#" class="nav-item">
+        <div class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        Mi médico
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="btn-logout">
+        <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        Cerrar sesión
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-greeting" id="greeting">Buen día, <span>Laura</span> 👋</div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="currentDate"></div>
+      </div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="content">
+
+      <!-- FILA 1: Bienvenida + Próxima cita -->
+      <div class="top-row">
+
+        <div class="welcome-card">
+          <div class="welcome-avatar">LM</div>
+          <div class="welcome-text">
+            <div class="welcome-msg" id="welcomeMsg">Buenos días</div>
+            <div class="welcome-name">Laura Martínez</div>
+            <div class="welcome-quote">"Cuidar tu visión hoy es invertir en tu futuro."</div>
+          </div>
+        </div>
+
+        <div class="next-appointment">
+          <div class="appt-label">Próxima cita</div>
+          <div class="appt-countdown">⏳ Faltan 10 días</div>
+          <div class="appt-date">15 de abril, 2026 · 10:00 AM</div>
+          <div class="appt-doctor">Con <strong>Dra. Ana Torres</strong> · Esp. Oculoplastia</div>
+          <div class="appt-actions">
+            <button class="btn-appt primary">
+              <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+              Reprogramar
+            </button>
+            <button class="btn-appt secondary">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FILA 2: Accesos rápidos -->
+      <div class="quick-access">
+
+        <a href="#" class="quick-card">
+          <span class="quick-card-badge">2</span>
+          <div class="quick-card-icon teal">
+            <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          </div>
+          <div>
+            <div class="quick-card-title">Mis citas</div>
+            <div class="quick-card-sub">2 citas próximas</div>
+          </div>
+        </a>
+
+        <a href="#" class="quick-card">
+          <div class="quick-card-icon gold">
+            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 13H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z"/></svg>
+          </div>
+          <div>
+            <div class="quick-card-title">Agendar cita</div>
+            <div class="quick-card-sub">Solicita una nueva cita</div>
+          </div>
+        </a>
+
+        <a href="#" class="quick-card">
+          <span class="quick-card-badge new">Nuevo</span>
+          <div class="quick-card-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          </div>
+          <div>
+            <div class="quick-card-title">Exámenes</div>
+            <div class="quick-card-sub">1 resultado disponible</div>
+          </div>
+        </a>
+
+        <a href="#" class="quick-card">
+          <div class="quick-card-icon red">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          </div>
+          <div>
+            <div class="quick-card-title">Historial médico</div>
+            <div class="quick-card-sub">Ver mis registros</div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- FILA 3: Médico + Tips -->
+      <div class="bottom-row">
+
+        <div class="info-card">
+          <div class="info-card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Mi médico asignado
+          </div>
+          <div class="doctor-row">
+            <div class="doctor-avatar">AT</div>
+            <div>
+              <div class="doctor-name">Dra. Ana Torres</div>
+              <div class="doctor-spec">Especialista en Oculoplastia</div>
+              <div class="doctor-tag">✓ Disponible</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            Tips de salud visual
+          </div>
+          <div class="tip-item">
+            <div class="tip-dot"></div>
+            <div class="tip-text">Descansa tus ojos cada 20 minutos siguiendo la regla 20-20-20.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-dot"></div>
+            <div class="tip-text">Mantén una distancia adecuada de la pantalla (50-70 cm).</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-dot"></div>
+            <div class="tip-text">Usa protección solar para tus ojos en exteriores.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Modal: Agendar cita -->
+    <div id="modalAgendar" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+      <div style="background:#fff; border-radius:12px; padding:28px; width:360px; max-width:90%;">
+        <h3 style="margin-top:0;">Agendar nueva cita</h3>
+        <label style="display:block; margin-top:10px; font-size:14px;">Médico
+          <select id="citaMedico" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid #ccc;"></select>
+        </label>
+        <label style="display:block; margin-top:10px; font-size:14px;">Fecha
+          <input type="date" id="citaFecha" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;">
+        </label>
+        <label style="display:block; margin-top:10px; font-size:14px;">Hora
+          <input type="time" id="citaHora" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;">
+        </label>
+        <label style="display:block; margin-top:10px; font-size:14px;">Motivo / observaciones
+          <input type="text" id="citaObs" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;">
+        </label>
+        <p id="citaMsg" style="font-size:14px; margin-top:10px;"></p>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button onclick="cerrarModalAgendar()" style="flex:1; padding:10px; border-radius:6px; border:1px solid #ccc; background:#fff; cursor:pointer;">Cancelar</button>
+          <button onclick="confirmarCita()" style="flex:1; padding:10px; border-radius:6px; border:none; background:#1b4965; color:#fff; cursor:pointer;">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Clínica San Gabriel · <span>Todos los derechos reservados</span> · Bogotá, Colombia
+    </footer>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:3030";
+
+    function abrirModalAgendar(e) {
+      if (e) e.preventDefault();
+      document.getElementById('modalAgendar').style.display = 'flex';
+      cargarMedicos();
+    }
+    function cerrarModalAgendar() {
+      document.getElementById('modalAgendar').style.display = 'none';
+      document.getElementById('citaMsg').textContent = '';
+    }
+
+    async function cargarMedicos() {
+      const select = document.getElementById('citaMedico');
+      select.innerHTML = '<option value="">Cargando...</option>';
+      try {
+        const res = await fetch(`${API_URL}/medico`);
+        const medicos = await res.json();
+        select.innerHTML = medicos.map(m => `<option value="${m.idProfesional}">${m.nombre} — ${m.especialidad}</option>`).join('');
+      } catch (err) {
+        select.innerHTML = '<option value="">No se pudo cargar</option>';
+      }
+    }
+
+    async function confirmarCita() {
+      const msg = document.getElementById('citaMsg');
+      const idProfesional = document.getElementById('citaMedico').value;
+      const fecha = document.getElementById('citaFecha').value;
+      const hora = document.getElementById('citaHora').value;
+      const observaciones = document.getElementById('citaObs').value;
+
+      if (!idProfesional || !fecha || !hora) {
+        msg.textContent = '⚠️ Selecciona médico, fecha y hora.';
+        return;
+      }
+
+      const sesionActual = JSON.parse(sessionStorage.getItem('sesion_osg') || 'null');
+      if (!sesionActual || !sesionActual.idPaciente) {
+        msg.textContent = '⚠️ Debes iniciar sesión de nuevo para agendar.';
+        return;
+      }
+
+      msg.textContent = 'Agendando...';
+      try {
+        const res = await fetch(`${API_URL}/cita`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fecha, hora, estado: 'pendiente',
+            idPaciente: sesionActual.idPaciente,
+            idProfesional,
+            observaciones
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msg.textContent = '⚠️ ' + (data.error || 'No se pudo agendar la cita.');
+          return;
+        }
+
+        // Crear notificación automática asociada a la cita recién creada
+        try {
+          await fetch(`${API_URL}/notificacion`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              idPaciente: sesionActual.idPaciente,
+              idCita: data.id,
+              tipo: 'confirmacion_cita',
+              mensaje: `Tu cita ha sido agendada para el ${fecha} a las ${hora}.`
+            })
+          });
+        } catch (notifErr) {
+          console.warn('No se pudo crear la notificación:', notifErr);
+        }
+
+        msg.textContent = '✅ ¡Cita agendada correctamente!';
+        setTimeout(cerrarModalAgendar, 1200);
+      } catch (err) {
+        msg.textContent = '⚠️ No se pudo conectar con el servidor.';
+      }
+    }
+
+    // Conectar los botones "Agendar cita" existentes al modal
+    document.querySelectorAll('a').forEach(a => {
+      if (a.textContent.trim().startsWith('Agendar cita')) {
+        a.addEventListener('click', abrirModalAgendar);
+      }
+    });
+  </script>
+
+  <script>
+    // ── Sesión real del paciente ──
+    const sesion = JSON.parse(sessionStorage.getItem('sesion_osg') || 'null');
+    const nombreSesion = sesion ? sesion.nombres : 'Laura';
+    const nombreCompleto = sesion ? `${sesion.nombres} ${sesion.apellidos || ''}`.trim() : 'Laura Martínez';
+    const iniciales = nombreCompleto.split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+
+    document.querySelectorAll('.profile-name, .welcome-name').forEach(el => el.textContent = nombreCompleto);
+    document.querySelectorAll('.profile-avatar, .welcome-avatar').forEach(el => el.textContent = iniciales || 'PA');
+
+    // Saludo según hora
+    const hora = new Date().getHours();
+    let saludo = hora < 12 ? 'Buenos días' : hora < 18 ? 'Buenas tardes' : 'Buenas noches';
+    document.getElementById('greeting').innerHTML = `${saludo}, <span>${nombreSesion}</span> 👋`;
+    document.getElementById('welcomeMsg').textContent = saludo;
+
+    // Fecha actual
+    const fecha = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('currentDate').textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+
+    // Días restantes para la cita
+    const citaFecha = new Date('2026-04-15');
+    const hoy = new Date();
+    const diff = Math.ceil((citaFecha - hoy) / (1000 * 60 * 60 * 24));
+    document.querySelector('.appt-countdown').textContent = diff > 0 ? `⏳ Faltan ${diff} días` : '📅 ¡Hoy es tu cita!';
+  </script>
+
+</body>
+</html>
