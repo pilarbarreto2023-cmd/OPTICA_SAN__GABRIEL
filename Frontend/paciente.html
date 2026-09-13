@@ -33,12 +33,12 @@
         Inicio
       </a>
 
-      <a href="#" class="nav-item">
+      <a href="#" class="nav-item" onclick="abrirModalMisCitas(event)">
         <div class="nav-icon">
           <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
         </div>
         Mis citas
-        <span class="nav-badge">2</span>
+        <span class="nav-badge" id="badgeMisCitas">0</span>
       </a>
 
       <a href="#" class="nav-item">
@@ -113,7 +113,7 @@
           <div class="appt-date">15 de abril, 2026 · 10:00 AM</div>
           <div class="appt-doctor">Con <strong>Dra. Ana Torres</strong> · Esp. Oculoplastia</div>
           <div class="appt-actions">
-            <button class="btn-appt primary">
+            <button class="btn-appt primary" id="btnReprogramarDashboard">
               <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
               Reprogramar
             </button>
@@ -123,20 +123,19 @@
             </button>
           </div>
         </div>
-
       </div>
 
       <!-- FILA 2: Accesos rápidos -->
       <div class="quick-access">
 
-        <a href="#" class="quick-card">
-          <span class="quick-card-badge">2</span>
+        <a href="#" class="quick-card" onclick="abrirModalMisCitas(event)">
+          <span class="quick-card-badge" id="badgeMisCitasCard">0</span>
           <div class="quick-card-icon teal">
             <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
           </div>
           <div>
             <div class="quick-card-title">Mis citas</div>
-            <div class="quick-card-sub">2 citas próximas</div>
+            <div class="quick-card-sub" id="subMisCitas">Ver mis citas</div>
           </div>
         </a>
 
@@ -214,26 +213,93 @@
 
     </div>
 
+    <!-- Modal: Mis citas -->
+    <div id="modalMisCitas" style="display:none; position:fixed; inset:0; background:rgba(15,25,35,0.55); z-index:998; align-items:center; justify-content:center; font-family:'DM Sans', 'Segoe UI', sans-serif;">
+      <div style="background:#fff; border-radius:16px; padding:0; width:480px; max-width:92%; max-height:80vh; box-shadow:0 20px 50px rgba(0,0,0,0.25); overflow:hidden; display:flex; flex-direction:column;">
+
+        <div style="background:#1b4965; padding:22px 28px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h3 style="margin:0; color:#fff; font-family:'Playfair Display', serif; font-size:22px;">Mis citas</h3>
+            <p style="margin:4px 0 0; color:#cfe3ef; font-size:13px;">Óptica San Gabriel</p>
+          </div>
+          <button onclick="cerrarModalMisCitas()" style="background:none; border:none; color:#fff; font-size:22px; cursor:pointer; line-height:1;">×</button>
+        </div>
+
+        <div id="listaMisCitas" style="padding:20px 28px; overflow-y:auto;">
+          <p style="color:#888; font-size:14px;">Cargando citas...</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Modal: Reprogramar cita -->
+    <div id="modalReprogramar" style="display:none; position:fixed; inset:0; background:rgba(15,25,35,0.6); z-index:1000; align-items:center; justify-content:center; font-family:'DM Sans', 'Segoe UI', sans-serif;">
+      <div style="background:#fff; border-radius:16px; padding:0; width:400px; max-width:92%; box-shadow:0 20px 50px rgba(0,0,0,0.25); overflow:hidden;">
+
+        <div style="background:#1b4965; padding:22px 28px;">
+          <h3 style="margin:0; color:#fff; font-family:'Playfair Display', serif; font-size:22px;">Reprogramar cita</h3>
+          <p id="reprogramarSub" style="margin:4px 0 0; color:#cfe3ef; font-size:13px;">Óptica San Gabriel</p>
+        </div>
+
+        <div style="padding:24px 28px;">
+          <label style="display:block; margin-bottom:16px; font-size:13px; color:#333; font-weight:500;">Nueva fecha
+            <input type="date" id="reprogFecha" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #d5dde3; box-sizing:border-box; font-size:14px;">
+            <span style="display:block; margin-top:4px; font-size:11.5px; color:#888;">Solo días hábiles (lunes a viernes). Se excluyen festivos.</span>
+          </label>
+
+          <label style="display:block; margin-bottom:6px; font-size:13px; color:#333; font-weight:500;">Nueva hora
+            <select id="reprogHora" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #d5dde3; box-sizing:border-box; font-size:14px;">
+              <option value="">Selecciona una fecha primero</option>
+            </select>
+            <span style="display:block; margin-top:4px; font-size:11.5px; color:#888;">Horario de atención: 8:00 a.m. – 6:00 p.m.</span>
+          </label>
+
+          <p id="reprogMsg" style="font-size:13.5px; margin-top:10px; min-height:18px;"></p>
+
+          <div style="display:flex; gap:10px; margin-top:14px;">
+            <button onclick="cerrarModalReprogramar()" style="flex:1; padding:11px; border-radius:8px; border:1px solid #d5dde3; background:#fff; color:#333; cursor:pointer; font-size:14px; font-weight:500;">Cancelar</button>
+            <button onclick="confirmarReprogramacion()" style="flex:1; padding:11px; border-radius:8px; border:none; background:#1b4965; color:#fff; cursor:pointer; font-size:14px; font-weight:600;">Confirmar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Modal: Agendar cita -->
-    <div id="modalAgendar" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
-      <div style="background:#fff; border-radius:12px; padding:28px; width:360px; max-width:90%;">
-        <h3 style="margin-top:0;">Agendar nueva cita</h3>
-        <label style="display:block; margin-top:10px; font-size:14px;">Médico
-          <select id="citaMedico" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid #ccc;"></select>
-        </label>
-        <label style="display:block; margin-top:10px; font-size:14px;">Fecha
-          <input type="date" id="citaFecha" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;">
-        </label>
-        <label style="display:block; margin-top:10px; font-size:14px;">Hora
-          <input type="time" id="citaHora" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;">
-        </label>
-        <label style="display:block; margin-top:10px; font-size:14px;">Motivo / observaciones
-          <input type="text" id="citaObs" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;">
-        </label>
-        <p id="citaMsg" style="font-size:14px; margin-top:10px;"></p>
-        <div style="display:flex; gap:10px; margin-top:16px;">
-          <button onclick="cerrarModalAgendar()" style="flex:1; padding:10px; border-radius:6px; border:1px solid #ccc; background:#fff; cursor:pointer;">Cancelar</button>
-          <button onclick="confirmarCita()" style="flex:1; padding:10px; border-radius:6px; border:none; background:#1b4965; color:#fff; cursor:pointer;">Confirmar</button>
+    <div id="modalAgendar" style="display:none; position:fixed; inset:0; background:rgba(15,25,35,0.55); z-index:999; align-items:center; justify-content:center; font-family:'DM Sans', 'Segoe UI', sans-serif;">
+      <div style="background:#fff; border-radius:16px; padding:0; width:400px; max-width:92%; box-shadow:0 20px 50px rgba(0,0,0,0.25); overflow:hidden;">
+
+        <div style="background:#1b4965; padding:22px 28px;">
+          <h3 style="margin:0; color:#fff; font-family:'Playfair Display', serif; font-size:22px;">Agendar nueva cita</h3>
+          <p style="margin:4px 0 0; color:#cfe3ef; font-size:13px;">Óptica San Gabriel</p>
+        </div>
+
+        <div style="padding:24px 28px;">
+          <label style="display:block; margin-bottom:16px; font-size:13px; color:#333; font-weight:500;">Médico
+            <select id="citaMedico" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #d5dde3; box-sizing:border-box; font-size:14px;"></select>
+          </label>
+
+          <label style="display:block; margin-bottom:16px; font-size:13px; color:#333; font-weight:500;">Fecha
+            <input type="date" id="citaFecha" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #d5dde3; box-sizing:border-box; font-size:14px;">
+            <span style="display:block; margin-top:4px; font-size:11.5px; color:#888;">Solo días hábiles (lunes a viernes). Se excluyen festivos de Colombia.</span>
+          </label>
+
+          <label style="display:block; margin-bottom:16px; font-size:13px; color:#333; font-weight:500;">Hora
+            <select id="citaHora" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #d5dde3; box-sizing:border-box; font-size:14px;">
+              <option value="">Selecciona una fecha primero</option>
+            </select>
+            <span style="display:block; margin-top:4px; font-size:11.5px; color:#888;">Horario de atención: 8:00 a.m. – 6:00 p.m.</span>
+          </label>
+
+          <label style="display:block; margin-bottom:6px; font-size:13px; color:#333; font-weight:500;">Motivo / observaciones
+            <input type="text" id="citaObs" placeholder="Ej: Control anual" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #d5dde3; box-sizing:border-box; font-size:14px;">
+          </label>
+
+          <p id="citaMsg" style="font-size:13.5px; margin-top:10px; min-height:18px;"></p>
+
+          <div style="display:flex; gap:10px; margin-top:14px;">
+            <button onclick="cerrarModalAgendar()" style="flex:1; padding:11px; border-radius:8px; border:1px solid #d5dde3; background:#fff; color:#333; cursor:pointer; font-size:14px; font-weight:500;">Cancelar</button>
+            <button onclick="confirmarCita()" style="flex:1; padding:11px; border-radius:8px; border:none; background:#1b4965; color:#fff; cursor:pointer; font-size:14px; font-weight:600;">Confirmar</button>
+          </div>
         </div>
       </div>
     </div>
@@ -246,14 +312,277 @@
   <script>
     const API_URL = "http://localhost:3030";
 
+    // ── Mis citas: consulta real desde la base de datos ──
+    async function abrirModalMisCitas(e) {
+      if (e) e.preventDefault();
+      document.getElementById('modalMisCitas').style.display = 'flex';
+      const cont = document.getElementById('listaMisCitas');
+      cont.innerHTML = '<p style="color:#888; font-size:14px;">Cargando citas...</p>';
+
+      const sesionActual = JSON.parse(sessionStorage.getItem('sesion_osg') || 'null');
+      if (!sesionActual || !sesionActual.idPaciente) {
+        cont.innerHTML = '<p style="color:#c0392b; font-size:14px;">⚠️ Debes iniciar sesión de nuevo.</p>';
+        return;
+      }
+
+      try {
+        const [resCitas, resMedicos] = await Promise.all([
+          fetch(`${API_URL}/cita`),
+          fetch(`${API_URL}/medico`)
+        ]);
+        const todasCitas = await resCitas.json();
+        const medicos = await resMedicos.json();
+
+        const misCitas = todasCitas
+          .filter(c => String(c.idPaciente) === String(sesionActual.idPaciente))
+          .sort((a, b) => new Date(a.fecha + 'T' + a.hora) - new Date(b.fecha + 'T' + b.hora));
+
+        document.getElementById('badgeMisCitas').textContent = misCitas.length;
+        document.getElementById('badgeMisCitasCard').textContent = misCitas.length;
+        document.getElementById('subMisCitas').textContent = `${misCitas.length} cita${misCitas.length === 1 ? '' : 's'} registrada${misCitas.length === 1 ? '' : 's'}`;
+
+        if (misCitas.length === 0) {
+          cont.innerHTML = '<p style="color:#888; font-size:14px;">No tienes citas registradas todavía.</p>';
+          return;
+        }
+
+        cont.innerHTML = misCitas.map(c => {
+          const medico = medicos.find(m => String(m.idProfesional) === String(c.idProfesional));
+          const nombreMedico = medico ? `${medico.nombre} — ${medico.especialidad}` : 'Médico no encontrado';
+          const [anio, mes, dia] = String(c.fecha).split('-');
+          const fechaFormato = `${dia}/${mes}/${anio}`;
+
+          const [hh, mm] = String(c.hora).split(':').map(Number);
+          const h12 = ((hh % 12) || 12);
+          const ampm = hh < 12 ? 'a. m.' : 'p. m.';
+          const horaFormato = `${h12}:${String(mm).padStart(2,'0')} ${ampm}`;
+
+          const estadoColor = c.estado === 'pendiente' ? '#ffc107' : (c.estado === 'cancelada' ? '#dc3545' : '#28a745');
+          const puedeReprogramar = c.estado === 'pendiente';
+          return `
+            <div style="border:1px solid #e5e9ec; border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:15px; color:#1b4965;">${fechaFormato} · ${horaFormato}</strong>
+                <span style="font-size:11px; font-weight:600; text-transform:uppercase; padding:3px 9px; border-radius:20px; background:${estadoColor}22; color:${estadoColor};">${c.estado}</span>
+              </div>
+              <div style="font-size:13.5px; color:#333; margin-top:6px;">${nombreMedico}</div>
+              ${c.observaciones ? `<div style="font-size:12.5px; color:#888; margin-top:4px;">${c.observaciones}</div>` : ''}
+              ${puedeReprogramar ? `<button onclick="abrirModalReprogramar(${c.idCita}, '${nombreMedico.replace(/'/g,"\\'")}')" style="margin-top:10px; padding:6px 14px; font-size:12.5px; font-weight:600; border-radius:6px; border:1px solid #1b4965; background:#fff; color:#1b4965; cursor:pointer;">📅 Reprogramar</button>` : ''}
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        cont.innerHTML = '<p style="color:#c0392b; font-size:14px;">⚠️ No se pudo conectar con el servidor.</p>';
+      }
+    }
+
+    function cerrarModalMisCitas() {
+      document.getElementById('modalMisCitas').style.display = 'none';
+    }
+
+    // ── Reprogramar cita ──
+    let citaEnEdicion = null;
+
+    function abrirModalReprogramar(idCita, nombreMedico) {
+      citaEnEdicion = idCita;
+      document.getElementById('reprogramarSub').textContent = nombreMedico;
+      document.getElementById('reprogMsg').textContent = '';
+      document.getElementById('modalReprogramar').style.display = 'flex';
+
+      const inputFecha = document.getElementById('reprogFecha');
+      const hoy = new Date();
+      inputFecha.min = hoy.toISOString().split('T')[0];
+      inputFecha.value = '';
+      document.getElementById('reprogHora').innerHTML = '<option value="">Selecciona una fecha primero</option>';
+
+      inputFecha.onchange = async () => {
+        const msg = document.getElementById('reprogMsg');
+        msg.style.color = '#c0392b';
+        const valor = inputFecha.value;
+        if (!valor) return;
+
+        const [anio, mes, dia] = valor.split('-').map(Number);
+        const fechaSeleccionada = new Date(anio, mes - 1, dia);
+        const diaSemana = fechaSeleccionada.getDay();
+
+        if (diaSemana === 0 || diaSemana === 6) {
+          msg.textContent = '⚠️ Solo se agendan citas de lunes a viernes.';
+          inputFecha.value = '';
+          document.getElementById('reprogHora').innerHTML = '<option value="">Selecciona una fecha primero</option>';
+          return;
+        }
+
+        const festivos = await obtenerFestivosColombia(anio);
+        if (festivos.includes(valor)) {
+          msg.textContent = '⚠️ Esa fecha es festivo en Colombia. Selecciona otro día.';
+          inputFecha.value = '';
+          document.getElementById('reprogHora').innerHTML = '<option value="">Selecciona una fecha primero</option>';
+          return;
+        }
+
+        msg.textContent = '';
+        const select = document.getElementById('reprogHora');
+        const franjas = [];
+        for (let h = 8; h < 18; h++) {
+          franjas.push(`${String(h).padStart(2,'0')}:00`);
+          franjas.push(`${String(h).padStart(2,'0')}:30`);
+        }
+        select.innerHTML = franjas.map(f => {
+          const [hh, mm] = f.split(':');
+          const h12 = ((hh % 12) || 12);
+          const ampm = hh < 12 ? 'a. m.' : 'p. m.';
+          return `<option value="${f}">${h12}:${mm} ${ampm}</option>`;
+        }).join('');
+      };
+    }
+
+    function cerrarModalReprogramar() {
+      document.getElementById('modalReprogramar').style.display = 'none';
+      citaEnEdicion = null;
+    }
+
+    async function confirmarReprogramacion() {
+      const msg = document.getElementById('reprogMsg');
+      const fecha = document.getElementById('reprogFecha').value;
+      const hora = document.getElementById('reprogHora').value;
+
+      if (!fecha || !hora) {
+        msg.style.color = '#c0392b';
+        msg.textContent = '⚠️ Selecciona fecha y hora.';
+        return;
+      }
+
+      msg.style.color = '#1a7a4a';
+      msg.textContent = 'Reprogramando...';
+
+      try {
+        // Traer los datos actuales de la cita para no perder médico/paciente/observaciones
+        const resCitas = await fetch(`${API_URL}/cita`);
+        const todasCitas = await resCitas.json();
+        const citaActual = todasCitas.find(c => c.idCita === citaEnEdicion);
+
+        if (!citaActual) {
+          msg.style.color = '#c0392b';
+          msg.textContent = '⚠️ No se encontró la cita original.';
+          return;
+        }
+
+        const res = await fetch(`${API_URL}/cita`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: citaEnEdicion,
+            fecha, hora,
+            estado: 'pendiente',
+            idPaciente: citaActual.idPaciente,
+            idProfesional: citaActual.idProfesional,
+            idAdministrador: citaActual.idAdministrador,
+            observaciones: citaActual.observaciones
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          msg.style.color = '#c0392b';
+          msg.textContent = '⚠️ ' + (data.error || 'No se pudo reprogramar la cita.');
+          return;
+        }
+
+        msg.style.color = '#1a7a4a';
+        msg.textContent = '✅ ¡Cita reprogramada correctamente!';
+        setTimeout(() => {
+          cerrarModalReprogramar();
+          abrirModalMisCitas();
+        }, 1200);
+
+      } catch (err) {
+        msg.style.color = '#c0392b';
+        msg.textContent = '⚠️ No se pudo conectar con el servidor.';
+      }
+    }
+
+    // ── Festivos de Colombia (cache por año) ──
+    let festivosCache = {};
+    async function obtenerFestivosColombia(anio) {
+      if (festivosCache[anio]) return festivosCache[anio];
+      try {
+        const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${anio}/CO`);
+        const data = await res.json();
+        const fechas = data.map(f => f.date); // formato "YYYY-MM-DD"
+        festivosCache[anio] = fechas;
+        return fechas;
+      } catch (err) {
+        console.warn('No se pudieron cargar los festivos:', err);
+        festivosCache[anio] = [];
+        return [];
+      }
+    }
+
     function abrirModalAgendar(e) {
       if (e) e.preventDefault();
       document.getElementById('modalAgendar').style.display = 'flex';
       cargarMedicos();
+      configurarFecha();
     }
     function cerrarModalAgendar() {
       document.getElementById('modalAgendar').style.display = 'none';
       document.getElementById('citaMsg').textContent = '';
+    }
+
+    // ── Configurar el input de fecha: mínimo hoy, y validar día hábil/festivo al cambiar ──
+    async function configurarFecha() {
+      const inputFecha = document.getElementById('citaFecha');
+      const hoy = new Date();
+      const hoyStr = hoy.toISOString().split('T')[0];
+      inputFecha.min = hoyStr;
+      inputFecha.value = '';
+      document.getElementById('citaHora').innerHTML = '<option value="">Selecciona una fecha primero</option>';
+
+      inputFecha.onchange = async () => {
+        const msg = document.getElementById('citaMsg');
+        msg.style.color = '#c0392b';
+        const valor = inputFecha.value;
+        if (!valor) return;
+
+        const [anio, mes, dia] = valor.split('-').map(Number);
+        const fechaSeleccionada = new Date(anio, mes - 1, dia);
+        const diaSemana = fechaSeleccionada.getDay(); // 0 = domingo, 6 = sábado
+
+        if (diaSemana === 0 || diaSemana === 6) {
+          msg.textContent = '⚠️ Solo se agendan citas de lunes a viernes.';
+          inputFecha.value = '';
+          document.getElementById('citaHora').innerHTML = '<option value="">Selecciona una fecha primero</option>';
+          return;
+        }
+
+        const festivos = await obtenerFestivosColombia(anio);
+        if (festivos.includes(valor)) {
+          msg.textContent = '⚠️ Esa fecha es festivo en Colombia. Selecciona otro día.';
+          inputFecha.value = '';
+          document.getElementById('citaHora').innerHTML = '<option value="">Selecciona una fecha primero</option>';
+          return;
+        }
+
+        msg.textContent = '';
+        cargarHorasDisponibles();
+      };
+    }
+
+    // ── Franjas fijas de 30 min, de 8:00 a.m. a 6:00 p.m. ──
+    function cargarHorasDisponibles() {
+      const select = document.getElementById('citaHora');
+      const franjas = [];
+      for (let h = 8; h < 18; h++) {
+        franjas.push(`${String(h).padStart(2,'0')}:00`);
+        franjas.push(`${String(h).padStart(2,'0')}:30`);
+      }
+      select.innerHTML = franjas.map(f => {
+        const [hh, mm] = f.split(':');
+        const h12 = ((hh % 12) || 12);
+        const ampm = hh < 12 ? 'a. m.' : 'p. m.';
+        return `<option value="${f}">${h12}:${mm} ${ampm}</option>`;
+      }).join('');
     }
 
     async function cargarMedicos() {
@@ -270,6 +599,7 @@
 
     async function confirmarCita() {
       const msg = document.getElementById('citaMsg');
+      msg.style.color = '#c0392b';
       const idProfesional = document.getElementById('citaMedico').value;
       const fecha = document.getElementById('citaFecha').value;
       const hora = document.getElementById('citaHora').value;
@@ -286,6 +616,7 @@
         return;
       }
 
+      msg.style.color = '#1a7a4a';
       msg.textContent = 'Agendando...';
       try {
         const res = await fetch(`${API_URL}/cita`, {
@@ -300,6 +631,7 @@
         });
         const data = await res.json();
         if (!res.ok) {
+          msg.style.color = '#c0392b';
           msg.textContent = '⚠️ ' + (data.error || 'No se pudo agendar la cita.');
           return;
         }
@@ -355,11 +687,55 @@
     const fecha = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('currentDate').textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1);
 
-    // Días restantes para la cita
-    const citaFecha = new Date('2026-04-15');
-    const hoy = new Date();
-    const diff = Math.ceil((citaFecha - hoy) / (1000 * 60 * 60 * 24));
-    document.querySelector('.appt-countdown').textContent = diff > 0 ? `⏳ Faltan ${diff} días` : '📅 ¡Hoy es tu cita!';
+    // (El cálculo de "Próxima cita" ahora se hace con datos reales en cargarProximaCita())
+    // Próxima cita real (reemplaza los datos fijos de ejemplo)
+    let proximaCitaId = null;
+    async function cargarProximaCita() {
+      if (!sesion || !sesion.idPaciente) return;
+      try {
+        const [resCitas, resMedicos] = await Promise.all([
+          fetch(`${API_URL}/cita`),
+          fetch(`${API_URL}/medico`)
+        ]);
+        const todasCitas = await resCitas.json();
+        const medicos = await resMedicos.json();
+
+        const hoyStr = new Date().toISOString().split('T')[0];
+        const proximas = todasCitas
+          .filter(c => String(c.idPaciente) === String(sesion.idPaciente) && c.estado === 'pendiente' && String(c.fecha) >= hoyStr)
+          .sort((a, b) => new Date(a.fecha + 'T' + a.hora) - new Date(b.fecha + 'T' + b.hora));
+
+        if (proximas.length === 0) {
+          document.querySelector('.next-appointment').innerHTML = '<div class="appt-label">Próxima cita</div><div class="appt-date" style="margin-top:10px;">No tienes citas próximas</div>';
+          return;
+        }
+
+        const c = proximas[0];
+        proximaCitaId = c.idCita;
+        const medico = medicos.find(m => String(m.idProfesional) === String(c.idProfesional));
+        const nombreMedico = medico ? medico.nombre : 'Médico asignado';
+        const especialidad = medico ? medico.especialidad : '';
+
+        const [anio, mes, dia] = String(c.fecha).split('-');
+        const fechaObj = new Date(anio, mes - 1, dia);
+        const fechaBonita = fechaObj.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+        const [hh, mm] = String(c.hora).split(':').map(Number);
+        const h12 = ((hh % 12) || 12);
+        const ampm = hh < 12 ? 'AM' : 'PM';
+
+        document.querySelector('.appt-date').textContent = `${fechaBonita} · ${h12}:${String(mm).padStart(2,'0')} ${ampm}`;
+        document.querySelector('.appt-doctor').innerHTML = `Con <strong>${nombreMedico}</strong> · Esp. ${especialidad}`;
+
+        const diffDias = Math.ceil((fechaObj - new Date(new Date().toDateString())) / (1000 * 60 * 60 * 24));
+        document.querySelector('.appt-countdown').textContent = diffDias > 0 ? `⏳ Faltan ${diffDias} días` : '📅 ¡Hoy es tu cita!';
+
+        document.getElementById('btnReprogramarDashboard').onclick = () => abrirModalReprogramar(proximaCitaId, `${nombreMedico} — ${especialidad}`);
+
+      } catch (err) {
+        console.warn('No se pudo cargar la próxima cita:', err);
+      }
+    }
+    cargarProximaCita();
   </script>
 
 </body>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Registro de Médico — Óptica San Gabriel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/registro.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-box">
+      <img src="img/logo.png" alt="Óptica San Gabriel" class="logo-img">
+    </div>
+    <div class="header-badge">Sistema de Gestión v2.0</div>
+  </header>
+
+  <main>
+    <div class="register-card">
+      <div class="card-header">
+        <div class="card-header-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="card-header-text">
+          <h2 id="cardTitle">Registro de médico</h2>
+          <p id="cardSubtitle">Médico · Óptica San Gabriel</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <!-- Selector de tipo de registro -->
+        <div class="section-label">Tipo de registro</div>
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div class="field-group col-span-2">
+            <label for="tipoRegistro">¿Qué deseas registrar? <span class="required">*</span></label>
+            <div class="select-wrap">
+              <select id="tipoRegistro" onchange="cambiarTipo()">
+                <option value="medico">Médico</option>
+                <option value="administrador">Administrador</option>
+              </select>
+              <svg class="select-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensaje de error/éxito -->
+        <div id="msgBox" style="display:none;"></div>
+
+        <form onsubmit="return false;">
+
+          <div class="section-label">Datos generales</div>
+          <div class="grid-2">
+            <div class="field-group col-span-2">
+              <label for="nombre">Nombre completo <span class="required">*</span></label>
+              <input type="text" id="nombre" placeholder="Ej: Dra. Laura Gómez">
+            </div>
+
+            <!-- Campo exclusivo de médico -->
+            <div class="field-group col-span-2" id="campoEspecialidad">
+              <label for="especialidad">Especialidad <span class="required">*</span></label>
+              <input type="text" id="especialidad" placeholder="Ej: Oftalmología general">
+            </div>
+
+            <!-- Campo exclusivo de administrador -->
+            <div class="field-group col-span-2" id="campoCedula" style="display:none;">
+              <label for="cedulaAdmin">Cédula <span class="required">*</span></label>
+              <input type="text" id="cedulaAdmin" placeholder="Ej: 1049567456" maxlength="15">
+            </div>
+          </div>
+
+          <div class="section-label">Datos de contacto</div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="telefono">Teléfono móvil <span class="required">*</span></label>
+              <input type="tel" id="telefono" placeholder="Ej: 3001234567" maxlength="10">
+            </div>
+            <div class="field-group">
+              <label for="email">Correo electrónico <span class="required">*</span></label>
+              <input type="email" id="email" placeholder="correo@ejemplo.com">
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a href="administrador.html" class="btn-back">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Volver
+            </a>
+            <button type="submit" class="btn-submit" onclick="registrar()">
+              Continuar
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Clínica San Gabriel · <span>Todos los derechos reservados</span> · Bogotá, Colombia
+  </footer>
+
+  <script>
+    // ── URL del backend ──
+    const API_URL = "http://localhost:3030";
+
+    // ── Cambiar título/campos según el tipo seleccionado ──
+    function cambiarTipo() {
+      const tipo = document.getElementById('tipoRegistro').value;
+      const esMedico = tipo === 'medico';
+
+      document.getElementById('cardTitle').textContent = esMedico ? 'Registro de médico' : 'Registro de administrador';
+      document.getElementById('cardSubtitle').textContent = esMedico ? 'Médico · Óptica San Gabriel' : 'Administrador · Óptica San Gabriel';
+      document.getElementById('pageTitle').textContent = esMedico ? 'Registro de Médico — Óptica San Gabriel' : 'Registro de Administrador — Óptica San Gabriel';
+
+      document.getElementById('campoEspecialidad').style.display = esMedico ? 'block' : 'none';
+      document.getElementById('campoCedula').style.display = esMedico ? 'none' : 'block';
+    }
+
+    // ── Mostrar mensaje de error o éxito ──
+    function mostrarMsg(texto, tipo) {
+      const box = document.getElementById('msgBox');
+      box.textContent = texto;
+      box.style.display = 'block';
+      box.style.padding = '12px 16px';
+      box.style.borderRadius = '10px';
+      box.style.marginBottom = '16px';
+      box.style.fontSize = '13.5px';
+      box.style.fontWeight = '500';
+      if (tipo === 'error') {
+        box.style.background = '#fdeaea';
+        box.style.color = '#c0392b';
+        box.style.border = '1px solid #f5b7b1';
+      } else {
+        box.style.background = '#e8f8f2';
+        box.style.color = '#1a7a4a';
+        box.style.border = '1px solid #a9dfbf';
+      }
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // ── Función principal de registro ──
+    async function registrar() {
+      const tipo      = document.getElementById('tipoRegistro').value;
+      const nombre    = document.getElementById('nombre').value.trim();
+      const telefono  = document.getElementById('telefono').value.trim();
+      const email     = document.getElementById('email').value.trim();
+
+      if (!nombre) {
+        mostrarMsg('⚠️ Ingresa el nombre completo.', 'error'); return;
+      }
+      if (!/^\d{7,10}$/.test(telefono)) {
+        mostrarMsg('⚠️ Ingresa un número de teléfono válido (7-10 dígitos).', 'error'); return;
+      }
+      if (!email.includes('@') || !email.includes('.')) {
+        mostrarMsg('⚠️ Ingresa un correo electrónico válido.', 'error'); return;
+      }
+
+      let endpoint, body;
+
+      if (tipo === 'medico') {
+        const especialidad = document.getElementById('especialidad').value.trim();
+        if (!especialidad) {
+          mostrarMsg('⚠️ Ingresa la especialidad.', 'error'); return;
+        }
+        endpoint = `${API_URL}/medico`;
+        body = { nombre, especialidad, telefono, correo: email };
+      } else {
+        const cedulaAdmin = document.getElementById('cedulaAdmin').value.trim();
+        if (!cedulaAdmin) {
+          mostrarMsg('⚠️ Ingresa la cédula.', 'error'); return;
+        }
+        endpoint = `${API_URL}/administrador`;
+        body = { nombre, cedulaAdmin, telefono, correo: email };
+      }
+
+      mostrarMsg('Guardando...', 'exito');
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          mostrarMsg('⚠️ ' + (data.error || 'No se pudo completar el registro.'), 'error');
+          return;
+        }
+
+        const etiqueta = tipo === 'medico' ? 'Médico' : 'Administrador';
+        mostrarMsg(`✅ ${etiqueta} registrado exitosamente (id ${data.id}).`, 'exito');
+
+      } catch (err) {
+        mostrarMsg('⚠️ No se pudo conectar con el servidor. Verifica tu conexión.', 'error');
+      }
+    }
+  </script>
+
+</body>
+</html>

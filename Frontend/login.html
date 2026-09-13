@@ -101,7 +101,7 @@
 
         <div class="login-links">
           <a href="#">Olvidé mi contraseña</a>
-          <a href="registro.html">Regístrate</a>
+          <a href="registro.html" id="linkRegistrate">Regístrate</a>
         </div>
       </form>
 
@@ -156,6 +156,10 @@
       document.getElementById('loginIcon').innerHTML   = info.icon;
       document.title = `${info.label} — Óptica San Gabriel`;
       document.getElementById('msgBox').style.display = 'none';
+
+      // Ocultar "Regístrate" para médico y administrador (ese registro lo hace el admin desde su panel)
+      document.getElementById('linkRegistrate').style.display =
+        (rolActivo === 'medico' || rolActivo === 'administrador') ? 'none' : 'inline';
     }
 
     // Inicializar UI y sincronizar el select con el rol de la URL

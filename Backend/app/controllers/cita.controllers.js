@@ -34,18 +34,26 @@ export const insertarCita = async (req, res) => {
 export const consultarCita = async (req, res) => {
     console.log("ENTRO AL GET CITA");
 
+    const selectFormateado = `
+        SELECT
+            idCita, estado, idPaciente, idProfesional, idAdministrador, observaciones,
+            DATE_FORMAT(fecha, '%Y-%m-%d') AS fecha,
+            TIME_FORMAT(hora, '%H:%i') AS hora
+        FROM cita
+    `;
+
     try {
         const { id } = req.body || {};
 
         if (id) {
             const [result] = await pool.query(
-                "SELECT * FROM cita WHERE idCita = ?",
+                selectFormateado + " WHERE idCita = ?",
                 [id]
             );
             return res.json(result);
         }
 
-        const [result] = await pool.query("SELECT * FROM cita");
+        const [result] = await pool.query(selectFormateado);
         res.json(result);
 
     } catch (error) {
